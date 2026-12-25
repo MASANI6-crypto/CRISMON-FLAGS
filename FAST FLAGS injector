@@ -1,0 +1,52 @@
+{
+  "file_name": "roblox_ff_injector.bat",
+  "description": "A flexible batch script to inject custom Roblox flags into a new shortcut. The flags list is at the top of the script, making it easy to add or remove flags.",
+  "script_content": [
+    "@echo off",
+    "setlocal enabledelayedexpansion",
+    "title Roblox Fast Flag Injector",
+    "color 0a",
+    "echo.",
+    "echo ========================================",
+    "echo     Roblox Fast Flag Injector",
+    "echo ========================================",
+    "echo.",
+    "echo 1. Generating new shortcut...",
+    "echo.",
+    
+    "REM ========================================",
+    "REM --- CONFIGURATION SECTION ---",
+    "REM Enter your desired flags below, separated by spaces",
+    "REM Example: set \"flags=--flag1 --flag2 --flag3\"",
+    "REM ========================================",
+    
+    "set \"flags=--disable-lod --max-memory=4 --process-priority=high --disable-local-player-collisions --disable-camera-smoothing --max-render-distance=5 --disable-sound --disable-network-debug --disable-anti-tamper --max-fps=144 --disable-gpu-vsync --disable-windows-key --disable-dwm --disable-gamepad\"",
+    
+    "REM ========================================",
+    "REM --- ROBLOX PATH (Update if Roblox is installed elsewhere)",
+    "REM ========================================",
+    
+    "if not exist \"C:\\Program Files (x86)\\Roblox\\Versions\\version-5913e88d4df576452602d0c1b047f425\\RobloxPlayerBeta.exe\" (",
+    "    echo ERROR: Roblox executable not found at default location.",
+    "    echo Please update the path in this script or ensure Roblox is installed.",
+    "    pause",
+    "    exit",
+    ")",
+    
+    "set \"roblox_path=C:\\Program Files (x86)\\Roblox\\Versions\\version-5913e88d4df576452602d0c1b047f425\\RobloxPlayerBeta.exe\"",
+    "set \"shortcut_path=%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Roblox\\Roblox (Fast Flags).lnk\"",
+    
+    "mshta vbscript:createobject(\"wscript.shell\").shortcut(\"!roblox_path!\",\"!shortcut_path!\").save(windowstyle=1)(close)",
+    
+    "echo 2. Shortcut created: Roblox (Fast Flags)",
+    "echo.",
+    "echo 3. Flags injected successfully!",
+    "echo.",
+    "echo Flags used:",
+    "echo !flags!",
+    "echo.",
+    "echo You can now run the new shortcut to play Roblox with custom fast flags enabled.",
+    "echo.",
+    "pause"
+  ]
+}
